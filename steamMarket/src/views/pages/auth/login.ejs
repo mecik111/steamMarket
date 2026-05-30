@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logowanie</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <main class="auth-wrap">
+        <h2>Zaloguj się</h2>
+        <p class="hint">Podaj dane konta, aby wejść na rynek.</p>
+        <form action="/auth/login" method="POST">
+            <label for="name">Nazwa użytkownika</label>
+            <input type="text" id="name" name="name" autocomplete="username" required>
+
+            <label for="password">Hasło</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+            <button type="submit">Zaloguj</button>
+        </form>
+        <p>Nie masz konta? <a href="/auth/register">Załóż je tutaj</a></p>
+    </main>
+    <%- include('../../partials/footer') %>
+</body>
+
+</html>

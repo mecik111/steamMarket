@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <div class="row-between">
+                <h2>Witaj, <%= user.name %></h2>
+                <span class="badge">Saldo: <strong><%= Number(user.balance).toFixed(2) %> PLN</strong></span>
+            </div>
+
+            <h3>Przedmioty na sprzedaż</h3>
+            <% if(marketItems.length===0) { %>
+                <p>Brak dostępnych przedmiotów w sklepie.</p>
+                <% } else { %>
+                    <div class="items">
+                        <% marketItems.forEach(item=> { %>
+                            <div class="item">
+                                <h4>
+                                    <a href="/item/<%= item.id %>"><%= item.name %></a>
+                                </h4>
+                                <p>Sprzedawca: <strong><%= item.owner_name %></strong></p>
+                                <p>Cena: <strong><%= Number(item.price).toFixed(2) %> PLN</strong></p>
+                                <p>Ilość: <%= item.quantity %></p>
+                                <form action="/buy" method="POST">
+                                    <input type="hidden" name="itemId" value="<%= item.id %>">
+                                    <button type="submit">Kup</button>
+                                </form>
+
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } %>
+
+                        <h3>Twoje przedmioty</h3>
+                        <% if(myItems.length===0) { %>
+                            <p>Nie masz jeszcze żadnych przedmiotów.</p>
+                            <% } else { %>
+                                <div class="items">
+                                    <% myItems.forEach(item=> { %>
+                                        <div class="item">
+                                            <h4><a href="/item/<%= item.id %>"><%= item.name %></a></h4>
+                                            <p>Cena: <strong><%= Number(item.price).toFixed(2) %> PLN</strong></p>
+                                            <p>Ilość: <%= item.quantity %></p>
+                                        </div>
+                                        <% }) %>
+                                </div>
+                                <% } %>
+        </main>
+        <%- include('../partials/footer') %>
+</body>
+
+</html>

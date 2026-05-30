@@ -1,0 +1,170 @@
+
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: Arial, Helvetica, sans-serif;
+	line-height: 1.55;
+	background: white;
+	color: black;
+}
+
+header,
+footer {
+	background: rgb(1, 1, 37);
+	color: #fff;
+	padding: 14px 16px;
+	text-align: center;
+}
+
+header h1 {
+	margin: 0 0 10px 0;
+	font-size: 18px;
+}
+
+nav {
+	font-size: 0;
+}
+
+nav a {
+	font-size: 14px;
+	display: inline-block;
+	color: #fff;
+	text-decoration: none;
+	margin: 0 8px 8px 0;
+}
+
+main {
+	max-width: 950px;
+	margin: 24px auto;
+	padding: 18px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+}
+
+h1,
+h2,
+h3 {
+	margin-top: 0;
+}
+
+a {
+	color: black;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+label {
+	font-weight: 700;
+}
+
+input,
+textarea,
+select {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	font: inherit;
+	background: #fff;
+}
+
+textarea {
+	min-height: 90px;
+	resize: vertical;
+}
+
+button,
+.btn {
+	width: fit-content;
+	padding: 10px 14px;
+	border: 1px solid #333;
+	background: #333;
+	color: #fff;
+	border-radius: 6px;
+	cursor: pointer;
+	font: inherit;
+	text-decoration: none;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid #eee;
+	margin: 16px 0;
+}
+
+/* Lista przedmiotów */
+.items {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.item,
+.item-details {
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.item p {
+	margin: 6px 0;
+}
+
+/* Tabele */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 10px;
+}
+
+th,
+td {
+	border: 1px solid #ddd;
+	padding: 10px;
+	text-align: left;
+}
+
+th {
+	background: #f2f2f2;
+}
+
+body > h1 {
+	max-width: 520px;
+	margin: 24px auto 12px;
+	padding: 0 16px;
+}
+
+body > form {
+	max-width: 520px;
+	margin: 0 auto 12px;
+	padding: 18px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+}
+
+body > p {
+	max-width: 520px;
+	margin: 0 auto 24px;
+	padding: 0 16px;
+	text-align: center;
+}
+
+.alert,
+.error {
+	padding: 10px;
+	border-radius: 6px;
+	border: 1px solid #ddd;
+	background: #fff;
+}

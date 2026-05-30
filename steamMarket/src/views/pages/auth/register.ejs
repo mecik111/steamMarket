@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejestracja</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <%- include('../../partials/header') %>
+    <main class="auth-wrap">
+        <h2>Rejestracja</h2>
+        <p class="hint">Utwórz konto i zacznij handlować.</p>
+        <form action="/auth/register" method="POST">
+            <label for="name">Nazwa użytkownika</label>
+            <input type="text" id="name" name="name" autocomplete="username" required>
+
+            <label for="password">Hasło</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" required>
+
+            <label for="balance">Saldo startowe (PLN)</label>
+            <input type="number" id="balance" name="balance" min="0" step="0.01" value="0" required>
+
+            <button type="submit">Utwórz konto</button>
+        </form>
+        <p>Masz już konto? <a href="/auth/login">Zaloguj się</a></p>
+    </main>
+    <%- include('../../partials/footer') %>
+</body>
+
+</html>

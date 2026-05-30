@@ -1,0 +1,23 @@
+{
+  "name": "19-03-2026-mysql-powtorzenie",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "key": "node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"",
+    "salt": "node -e \"console.log(require('crypto').randomBytes(16).toString('hex'))\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.17.3",
+    "mysql": "^2.18.1"
+  }
+}

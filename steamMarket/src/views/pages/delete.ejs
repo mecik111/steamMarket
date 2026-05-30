@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuń przedmiot</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <h2>Usuń przedmiot</h2>
+            <% if(items.length===0) { %>
+                <p>Brak przedmiotów do usunięcia.</p>
+                <% } else { %>
+                    <div class="items">
+                        <% items.forEach(item=> { %>
+                            <div class="item">
+                                <h3>
+                                    <%= item.name %>
+                                </h3>
+                                <p>
+                                    <%= item.description %>
+                                </p>
+                                <p>
+                                    Cena: <%= Number(item.price).toFixed(2) %> PLN
+                                </p>
+                                <form action="/delete" method="POST">
+                                    <input type="hidden" name="id" value="<%= item.id %>">
+                                    <button type="submit">Usuń</button>
+                                </form>
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } %>
+        </main>
+        <%- include('../partials/footer') %>
+</body>
+
+</html>

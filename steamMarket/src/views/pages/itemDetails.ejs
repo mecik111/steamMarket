@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szczegóły przedmiotu</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <a href="/">Wróć do Marketplace</a>
+
+            <h2>Szczegóły przedmiotu: <%= item.name %>
+            </h2>
+
+            <div class="item-details">
+                <h3>
+                    <%= item.name %>
+                </h3>
+                <p><strong>Opis:</strong>
+                    <%= item.description %>
+                </p>
+                <p><strong>Cena:</strong>
+                    <%= Number(item.price).toFixed(2) %> PLN
+                </p>
+                <p><strong>Ilość:</strong>
+                    <%= item.quantity %>
+                </p>
+                <p><strong>Data wystawienia:</strong>
+                    <%= new Date(item.created_at).toLocaleString('pl-PL') %>
+                </p>
+
+                <% if (user.id !==item.owner_id) { %>
+                    <form action="/buy" method="POST" style="margin-top: 15px;">
+                        <input type="hidden" name="itemId" value="<%= item.id %>">
+                        <button type="submit">Kup przedmiot</button>
+                    </form>
+                    <% } else { %>
+                        <p>Jesteś właścicielem tego przedmiotu i możesz go
+                                samodzielnie <a href="/edit">edytować w panelu</a>.</p>
+                        <% } %>
+            </div>
+        </main>
+        <%- include('../partials/footer') %>
+</body>
+
+</html>
